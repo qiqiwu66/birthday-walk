@@ -3,8 +3,8 @@
 create table public.rsvps (
   id bigint generated always as identity primary key,
   name text not null check (char_length(btrim(name)) between 1 and 60),
+  -- yes = "Let's walk", maybe = "Maybe", no = "No"
   going text not null check (going in ('yes', 'maybe', 'no')),
-  note text check (char_length(note) <= 200),
   created_at timestamptz not null default now()
 );
 
